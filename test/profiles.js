@@ -1,0 +1,10 @@
+const assert=require('assert'),{SONGS}=require('../songs.js'),P=require('../profiles.js');
+const p={id:P.newId(),name:'Żółć 🐱',pet:3,stars:{'jingle:0':3,'jingle:4':1,'dzisiaj:4':2}},c=P.encodeProfile(p,SONGS);
+assert.deepEqual(P.decodeProfile(c,SONGS,64),p);assert.deepEqual(P.decodeProfile(' '+c.slice(0,20)+'\n'+c.slice(20)+' ',SONGS,64),p);
+for(let i=0;i<c.length;i++)assert.equal(P.decodeProfile(c.slice(0,i)+(c[i]==='x'?'y':'x')+c.slice(i+1),SONGS,64),null,'zmieniony znak '+i);
+for(const bad of['',null,'abc',c.slice(0,-1),c+'a'])assert.equal(P.decodeProfile(bad,SONGS,64),null);
+const all={id:P.newId(),name:'A',pet:0,stars:Object.fromEntries(SONGS.flatMap(s=>[...s.phrases,0].map((_,i)=>[s.id+':'+i,3])))};assert.deepEqual(P.decodeProfile(P.encodeProfile(all,SONGS),SONGS,64),all);
+const l=[{...p,name:'Tu',stars:{'jingle:0':1,'oda:0':2}}];P.mergeProfile(l,p);assert.equal(l.length,1);assert.equal(l[0].name,'Tu');assert.deepEqual(l[0].stars,{'jingle:0':3,'oda:0':2,'jingle:4':1,'dzisiaj:4':2});
+const old=P.migrate({voice:false,stars:{'cicha:0':2}});assert.deepEqual(old.profiles[0].stars,{'cicha:0':2});assert.equal(old.cur,old.profiles[0].id);assert(!('stars' in old));const again=JSON.stringify(old);assert.equal(JSON.stringify(P.migrate(old)),again);
+assert.deepEqual(P.migrate({}).profiles[0].stars,{});
+console.log('profile OK, najdłuższy kod:',P.encodeProfile(all,SONGS).length,'znaków');

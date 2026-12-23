@@ -2,7 +2,9 @@
 const $ = id => document.getElementById(id);
 const COL = {C:'#ff6b5e',D:'#ff9f40',E:'#ffd23f',F:'#74d66b',G:'#4fd0e0',A:'#8fa8ff',H:'#f093d8'};
 const store = {get(){ try { return JSON.parse(localStorage.pianola||'{}') } catch { return {} } }, set(){ try { localStorage.pianola = JSON.stringify(S) } catch {} }};
-const S = Object.assign({voice:true, view:'both', input:null, offset:null, stars:{}}, store.get());
+const S = migrate(Object.assign({voice:true, view:'both', input:null, offset:null}, store.get()));
+Object.defineProperty(S, 'stars', {get:() => S.profiles.find(p => p.id === S.cur).stars});   // niewyliczalne: nie trafia do zapisu
+store.set(); navigator.storage?.persist?.().catch(()=>{});
 const started = Date.now(); let restShown = false;
 
 /* ---------- dźwięk ---------- */
@@ -150,9 +152,60 @@ function calibrate(then){
   };
 }
 
+/* ---------- gracze i panel rodzica ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const count = p => Object.keys(p.stars).length;
+const note = m => m ? `<p class="err" role="alert">${esc(m)}</p>` : '';
+function who(){
+  open(`<h2>Kto dziś gra?</h2><div class="players">${S.profiles.map(p => `<button data-a="${p.id}" class="${p.id === S.cur ? 'main' : ''}">${pet(p.pet)}<b>${esc(p.name)}</b><small>Zwierzaki: ${count(p)}</small></button>`).join('')}</div><div class="row"><button data-a="parent">Rodzic</button></div>`,
+    {parent:gate, ...Object.fromEntries(S.profiles.map(p => [p.id, () => { S.cur = p.id; store.set(); home(); say('Cześć, ' + p.name + '!'); }]))});
+}
+// PIN chroni przed przypadkiem, nie jest zabezpieczeniem danych.
+const pinBox = '<input id="pin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN, 4 cyfry">';
+const field = id => $(id).value.trim();
+function gate(msg){
+  if (!S.pin) return newPin();
+  open(`<h2>Panel rodzica</h2><p>Podaj PIN.</p>${note(msg)}${pinBox}<div class="row"><button data-a="forgot">Nie pamiętam</button><button data-a="x">Wróć</button><button class="main" data-a="ok">Dalej</button></div>`,
+    {ok:() => field('pin') === S.pin ? panel() : gate('To nie ten PIN.'), forgot:() => forgot(), x:who}); $('pin').focus();
+}
+function newPin(msg){
+  open(`<h2>Ustaw PIN rodzica</h2><p>4 cyfry. Bez nich nie można dodawać ani usuwać graczy.</p>${note(msg)}${pinBox}<div class="row"><button data-a="x">Wróć</button><button class="main" data-a="ok">Zapisz</button></div>`,
+    {ok:() => { const v = field('pin'); if (!/^\d{4}$/.test(v)) return newPin('PIN musi mieć 4 cyfry.'); S.pin = v; store.set(); panel('PIN zapisany.'); }, x:who}); $('pin').focus();
+}
+function forgot(msg){
+  const a = 12+Math.floor(Math.random()*8), b = 13+Math.floor(Math.random()*7);
+  open(`<h2>Pytanie dla dorosłego</h2><p>Ile to jest ${a} × ${b}?</p>${note(msg)}<input id="ans" class="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Wynik"><div class="row"><button data-a="x">Wróć</button><button class="main" data-a="ok">Dalej</button></div>`,
+    {ok:() => +field('ans') === a*b ? newPin() : forgot('Zły wynik, nowe pytanie.'), x:() => gate()}); $('ans').focus();
+}
+function panel(msg){
+  const acts = {add:() => edit(), paste:() => paste(), pin:() => newPin(), x:() => { home(); who(); }};
+  S.profiles.forEach(p => { acts['e'+p.id] = () => edit(p); acts['c'+p.id] = () => showCode(p); acts['d'+p.id] = () => remove(p); });
+  open(`<h2>Panel rodzica</h2>${msg ? `<p role="status">${esc(msg)}</p>` : ''}<div class="plist">${S.profiles.map(p => `<div>${pet(p.pet)}<b>${esc(p.name)}</b><span><button data-a="e${p.id}">Zmień</button><button data-a="c${p.id}">Kod</button>${S.profiles.length > 1 ? `<button data-a="d${p.id}">Usuń</button>` : ''}</span></div>`).join('')}</div><div class="row"><button class="main" data-a="add">Dodaj gracza</button><button data-a="paste">Wklej kod</button><button data-a="pin">Zmień PIN</button><button data-a="x">Gotowe</button></div>`, acts);
+}
+function edit(p, msg, name = p?.name ?? '', av = p?.pet ?? S.profiles.length % 12){
+  open(`<h2>${p ? 'Zmień gracza' : 'Nowy gracz'}</h2>${note(msg)}<input id="nm" maxlength="14" autocomplete="off" placeholder="Imię lub ksywka" aria-label="Imię lub ksywka" value="${esc(name)}"><div class="avatars">${PETS.slice(0,12).map((q,i) => `<label><input type="radio" name="av" value="${i}" ${i === av ? 'checked' : ''} aria-label="${q[0]}">${pet(i)}</label>`).join('')}</div><div class="row"><button data-a="x">Wróć</button><button class="main" data-a="ok">Zapisz</button></div>`,
+    {x:() => panel(), ok:() => { const n = cleanName($('nm').value), a = +($('box').querySelector('[name=av]:checked')?.value ?? av);
+      if (!n) return edit(p, 'Wpisz imię lub ksywkę.', '', a); if (S.profiles.some(q => q !== p && q.name.toLowerCase() === n.toLowerCase())) return edit(p, 'Taki gracz już jest.', n, a);
+      if (p) Object.assign(p, {name:n, pet:a}); else S.profiles.push({id:newId(), name:n, pet:a, stars:{}}); store.set(); panel(p ? 'Zapisano.' : 'Dodano gracza: ' + n); }});
+}
+function remove(p){
+  open(`<h2>Usunąć: ${esc(p.name)}?</h2>${pet(p.pet,'big')}<p>Znikną wszystkie zwierzaki tego gracza (${count(p)}). Tego nie da się cofnąć, chyba że masz jego kod.</p><div class="row"><button data-a="del">Usuń</button><button class="main" data-a="x">Zostaw</button></div>`,
+    {x:() => panel(), del:() => { S.profiles = S.profiles.filter(q => q !== p); if (S.cur === p.id) S.cur = S.profiles[0].id; store.set(); panel('Usunięto gracza: ' + p.name); }});
+}
+function showCode(p, msg){
+  open(`<h2>Kod gracza ${esc(p.name)}</h2><p>Skopiuj i wklej na drugim urządzeniu: Rodzic → Wklej kod. Zachowaj go też jako kopię zapasową. Kod zawiera imię i postępy.</p>${msg ? `<p role="status">${esc(msg)}</p>` : ''}<textarea id="code" readonly rows="4" aria-label="Kod gracza">${encodeProfile(p, SONGS)}</textarea><div class="row"><button data-a="x">Wróć</button><button class="main" data-a="copy">Kopiuj</button></div>`,
+    {x:() => panel(), copy:async () => { let ok = false; $('code').select(); try { await navigator.clipboard.writeText($('code').value); ok = true; } catch { try { $('over').hidden = false; $('code').select(); ok = document.execCommand('copy'); } catch {} } showCode(p, ok ? 'Skopiowane!' : 'Zaznacz kod palcem i skopiuj.'); }});
+}
+function paste(msg, val = ''){
+  open(`<h2>Wklej kod gracza</h2><p>Jeśli ten gracz już tu jest, zostaną lepsze wyniki z obu urządzeń.</p>${note(msg)}<textarea id="code" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Kod gracza">${esc(val)}</textarea><div class="row"><button data-a="x">Wróć</button><button class="main" data-a="ok">Dodaj</button></div>`,
+    {x:() => panel(), ok:() => { const v = $('code').value, p = decodeProfile(v, SONGS, PETS.length); if (!p) return paste('Kod jest niepełny albo zmieniony. Skopiuj go jeszcze raz.', v);
+      const had = S.profiles.some(q => q.id === p.id), r = mergeProfile(S.profiles, p); store.set(); panel((had ? 'Połączono postępy: ' : 'Dodano gracza: ') + r.name); }}); $('code').focus();
+}
+
 /* ---------- ekrany ---------- */
 function home(){
   hush(); syn?.cancel(); talkUntil = 0; calib = null; G.mode = 'learn'; micOff(); audioIdle(); $('play').hidden = true; $('home').hidden = false;
+  const me = S.profiles.find(p => p.id === S.cur); $('b-who').innerHTML = pet(me.pet) + `<span>${esc(me.name)}</span>`; $('b-who').setAttribute('aria-label', 'Gracz: ' + me.name + '. Zmień');
   $('n-stick').textContent = Object.keys(S.stars).length;
   const lv = ['Łatwa','Średnia','Trudna'], order = SONGS.map((_,i) => i).sort((a,b) => lv.indexOf(SONGS[a].level)-lv.indexOf(SONGS[b].level) || a-b);
   $('songs').innerHTML = order.map(i => { const s = SONGS[i], n = s.phrases.length+1, d = Object.keys(S.stars).filter(k => k.startsWith(s.id+':')).length; return `<button class="song" data-s="${i}">${pet(petOf(s,n-1))}<div><strong>${s.title}</strong><span>${s.level} · ${d} z ${n}</span></div></button>`; }).join('');
@@ -233,11 +286,11 @@ cv.addEventListener('pointerdown', e => {
 });
 $('songs').onclick = e => { const b = e.target.closest('[data-s]'); if (b) start(SONGS[b.dataset.s]); };
 $('dots').onclick = e => { const b = e.target.closest('[data-p]'); if (b) load(+b.dataset.p); };
-$('b-back').onclick = home; $('b-listen').onclick = demo; $('b-stick').onclick = album; $('b-setup').onclick = () => { audio(); chooseInput(home); };
+$('b-back').onclick = home; $('b-listen').onclick = demo; $('b-stick').onclick = album; $('b-who').onclick = who; $('box').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')){ e.preventDefault(); $('box').querySelector('.row .main')?.click(); } }); $('b-setup').onclick = () => { audio(); chooseInput(home); };
 $('b-view').onclick = () => { const v = Object.keys(VIEWS); S.view = v[(v.indexOf(S.view)+1)%3]; store.set(); view(); };
 const voiceBtn = () => { $('b-voice').textContent = 'Głos: ' + (S.voice?'tak':'nie'); $('b-voice').setAttribute('aria-pressed', S.voice); };
 $('b-voice').onclick = () => { S.voice = !S.voice; store.set(); voiceBtn(); S.voice ? say('Cześć! Zagrajmy coś!') : syn?.cancel(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden){ hush(); syn?.cancel(); if (!$('play').hidden || calib){ $('over').hidden = true; home(); } } });
-$('scene').innerHTML = scene(); voiceBtn(); home(); requestAnimationFrame(frame);
+$('scene').innerHTML = scene(); voiceBtn(); home(); if (S.profiles.length > 1) who(); requestAnimationFrame(frame);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
