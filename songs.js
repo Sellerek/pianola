@@ -1,6 +1,6 @@
 // Piosenki. Nuta: "wysokość długość palec", długość w ćwierćnutach; H = polskie H.
 // "^" przed nutą = tu przesuwamy rękę, "~" = łuk (przedłużenie poprzedniej nuty).
-// Każda fraza to 4 takty rozdzielone "|"; chords = akord na każdy takt ("C-G" = po pół taktu).
+// Każda fraza to zwykle 4 takty (może być 5-8) rozdzielone "|"; chords = akord na każdy takt ("C-G" = po pół taktu).
 // Nowe piosenki dopisuj NA KOŃCU: od kolejności zależy, który zwierzak należy do której frazy.
 const SONGS = [
  {id:'jingle', title:'Jingle Bells', category:'Święta', level:'Łatwa', meter:4, bpm:96, low:60, high:72, phrases:[
@@ -49,6 +49,24 @@ const SONGS = [
   {chords:'C C C C', notes:'G4 1.5 3, F4 .5 2, E4 1 1, C5 1 5 | C5 1 5, H4 1 4, A4 1 3, G4 1 2 | ^G4 1.5 3, F4 .5 2, E4 1 1, E4 1 1 | E4 1 1, E4 1 1, E4 1 1, E4 .5 1, F4 .5 2'},
   {chords:'C G G C-F', notes:'G4 3 3, F4 .5 2, E4 .5 1 | ^D4 1 2, D4 1 2, D4 1 2, D4 .5 2, E4 .5 3 | F4 3 4, E4 .5 3, D4 .5 2 | C4 1 1, ^C5 2 5, A4 1 3'},
   {chords:'C C-G C C', notes:'G4 1.5 2, F4 .5 1, ^E4 1 3, F4 1 4 | E4 2 3, D4 2 2 | C4 4 1 | ~C4 4 1'}]},
+ {id:'pojdzmy', title:'Pójdźmy wszyscy do stajenki', category:'Święta', level:'Łatwa', meter:4, bpm:96, low:55, high:72, phrases:[
+  {chords:'C C C C', notes:'G3 1 1, A3 1 2, G3 1 1, A3 1 2 | G3 1.5 1, C4 .5 3, E4 1 5, C4 1 3 | G3 1 1, A3 1 2, G3 1 1, A3 1 2 | G3 1.5 1, C4 .5 3, E4 1 5, C4 1 3'},
+  {chords:'G C G F-C', notes:'^F4 1.5 5, E4 .5 4, D4 1 3, D4 1 3 | E4 1.5 4, D4 .5 3, C4 1 2, C4 1 2 | H3 1 1, H3 1 1, ^A3 1 1, H3 1 2 | C4 1.5 3, D4 .5 4, E4 1 5, E4 1 5'},
+  {chords:'G C G F-C', notes:'^F4 1.5 5, E4 .5 4, D4 1 3, D4 1 3 | E4 1.5 4, D4 .5 3, C4 1 2, C4 1 2 | H3 1 1, H3 1 1, ^A3 1 1, H3 1 2 | C4 1.5 3, C4 .5 3, C4 1 3, C4 1 3'}]},
+ {id:'przybiezeli', title:'Przybieżeli do Betlejem', category:'Święta', level:'Średnia', meter:4, bpm:120, low:59, high:72, phrases:[
+  {chords:'C C C-F C', notes:'C4 1 2, H3 1 1, C4 1 2, D4 1 3 | E4 1 4, D4 1 3, E4 1 4, F4 1 5 | ^G4 2 4, A4 2 5 | G4 4 4'},
+  {chords:'C C C-F C', notes:'^C4 1 2, H3 1 1, C4 1 2, D4 1 3 | E4 1 4, D4 1 3, E4 1 4, F4 1 5 | ^G4 2 4, A4 2 5 | G4 4 4'},
+  {chords:'C F-C F G', notes:'^C5 2 5, G4 1 2, G4 1 2 | ^A4 1 5, G4 1 4, F4 1 3, E4 1 2 | F4 2 3, F4 1 3, F4 1 3 | G4 1 4, F4 1 3, E4 1 2, D4 1 1'},
+  {chords:'C-F C C-G C', notes:'^E4 2 3, F4 2 4 | G4 4 5 | E4 2 3, D4 2 2 | C4 4 1'}]},
+ {id:'wsrod', title:'Wśród nocnej ciszy', category:'Święta', level:'Średnia', meter:4, bpm:108, low:55, high:72, phrases:[
+  {chords:'C-G C C-G C', notes:'C4 2 2, D4 1 3, H3 1 1 | C4 2 2, ^G3 2 1 | ^E4 1 3, E4 1 3, F4 1 4, D4 1 2 | E4 4 3'},
+  {chords:'C-G C C-G C', notes:'^C4 2 2, D4 1 3, H3 1 1 | C4 2 2, ^G3 2 1 | ^E4 1 3, E4 1 3, F4 1 4, D4 1 2 | E4 4 3'},
+  {chords:'C G C G C-G C', notes:'^C4 1 2, E4 1 4, C4 1 2, E4 1 4 | F4 1.5 5, D4 .5 3, H3 1 1, ^G3 1 1 | ^C4 1 2, E4 1 4, C4 1 2, E4 1 4 | F4 1.5 5, D4 .5 3, H3 1 1, ^G3 1 1 | ^C4 1 1, C4 1 1, D4 1 2, D4 1 2 | C4 4 1'}]},
+ {id:'dzisiaj', title:'Dzisiaj w Betlejem', category:'Święta', level:'Trudna', meter:3, bpm:80, low:55, high:72, phrases:[
+  {chords:'C C C G', notes:'C4 1 4, C4 .5 4, G3 .5 1, C4 .5 4, D4 .5 5 | ^E4 1 2, E4 .5 2, D4 .5 1, E4 .5 2, F4 .5 3 | G4 .5 4, A4 .5 5, G4 1 4, F4 1 3 | E4 1 2, D4 2 1'},
+  {chords:'C C C G', notes:'^C4 1 4, C4 .5 4, G3 .5 1, C4 .5 4, D4 .5 5 | ^E4 1 2, E4 .5 2, D4 .5 1, E4 .5 2, F4 .5 3 | G4 .5 4, A4 .5 5, G4 1 4, F4 1 3 | E4 1 2, D4 2 1'},
+  {chords:'G C G C', notes:'^G4 1 5, G4 .5 5, F4 .5 4, E4 .5 3, D4 .5 2 | C4 1 1, C4 .5 1, ^G3 .5 1, C4 .5 3, E4 .5 5 | ^G4 1 5, G4 .5 5, F4 .5 4, E4 .5 3, D4 .5 2 | C4 1 1, C4 .5 1, ^G3 .5 1, C4 .5 3, E4 .5 5'},
+  {chords:'F F C G C', notes:'^F4 .5 3, A4 .5 5, G4 .5 4, F4 .5 3, E4 .5 2, F4 .5 3 | F4 .5 3, A4 .5 5, G4 .5 4, F4 .5 3, E4 .5 2, F4 .5 3 | G4 .5 4, G4 .5 4, A4 1 5, G4 1 4 | F4 1 3, E4 1 2, D4 1 1 | ^C4 3 1'}]},
 ];
 const PC = {C:0,D:2,E:4,F:5,G:7,A:9,H:11};
 function parsePhrase(p){

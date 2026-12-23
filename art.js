@@ -33,7 +33,25 @@ const PETS = [['Iskrolis','#ff8a3d','#fff0d6','point','bolt'],['Śnieżuś','#8f
  ['Śnieżka','#e4edf8','#ffffff','flop','drop'],
  ['Słonko','#ffc04a','#fff7dd','round','flame'],
  ['Nocek','#38427a','#cfd8ff','long','star'],
- ['Zorza','#48d0a8','#f4e6ff','horn','flake']];
+ ['Zorza','#48d0a8','#f4e6ff','horn','flake'],
+ ['Choinek','#3f9a5f','#e9f7d9','point','star'],
+ ['Dzwonek','#f0b429','#fff6d6','round','star'],
+ ['Pierniczek','#a9683c','#ffe9cf','flop','flake'],
+ ['Bombka','#e0455f','#ffe3e8','round','flake'],
+ ['Sankuś','#5a86d8','#eaf2ff','long','bolt'],
+ ['Kolędek','#9b6be0','#f3eaff','horn','star'],
+ ['Orzeszek','#c08a52','#fff0db','point','leaf'],
+ ['Sopelek','#8fd8ee','#f4fdff','fin','flake'],
+ ['Barani','#efe6d8','#ffffff','flop','star'],
+ ['Osiołek','#8d93a8','#eef0f7','long','leaf'],
+ ['Wełniś','#f3d9c0','#fffaf3','round','flame'],
+ ['Cynamon','#c4623a','#ffe6d4','point','flame'],
+ ['Makówka','#6b5a8e','#ede6ff','flop','drop'],
+ ['Świerczek','#2f8f7f','#dcf7ee','horn','leaf'],
+ ['Lampion','#ff9a5a','#fff1df','long','flame'],
+ ['Wanilka','#f5e3a0','#fffdf2','point','star'],
+ ['Mrozik','#6fa8ea','#edf6ff','fin','bolt'],
+ ['Anielka','#f6c6e6','#fff7fd','long','star']];
 const MARK = {bolt:'M4-14L-8 3H-1L-4 14 8-4H1Z',star:'M0-14L4-4 14-4 6 3 9 13 0 7-9 13-6 3-14-4-4-4Z',drop:'M0-14C6-5 10 0 10 5A10 10 0 0 1-10 5C-10 0-6-5 0-14Z',leaf:'M-10 11C-14-6 0-14 12-12 14 4 4 14-10 11Z',flame:'M1-15C3-6 12-3 9 7 6 15-6 15-9 7-11 0-4-1-5-7-1-6 2-9 1-15Z',flake:'M-2-14H2V-5L9-10 12-7 5 0 12 7 9 10 2 5V14H-2V5L-9 10-12 7-5 0-12-7-9-10-2-5Z'};
 const EARS = {point:'M-44-28L-50-84-8-58ZM44-28L50-84 8-58Z',round:'M-38-50m-22 0a22 22 0 1 0 44 0 22 22 0 1 0-44 0M38-50m-22 0a22 22 0 1 0 44 0 22 22 0 1 0-44 0',long:'M-32-44C-54-92-30-104-18-92-8-78-10-60-12-50ZM32-44C54-92 30-104 18-92 8-78 10-60 12-50Z',flop:'M-34-48C-84-52-78 14-58 18-44 18-42-10-36-28ZM34-48C84-52 78 14 58 18 44 18 42-10 36-28Z',horn:'M-36-40C-58-60-48-84-40-88-40-70-26-64-18-54ZM36-40C58-60 48-84 40-88 40-70 26-64 18-54Z',fin:'M-46-20L-84-48-78-16-84 8-48 6ZM46-20L84-48 78-16 84 8 48 6ZM-12-54L0-88 12-54Z'};
 function petG([, c, b, ears, mark]){

@@ -175,7 +175,7 @@ function staff(cur){
   if (k === staffKey || !W) return; staffKey = k; el.textContent = '';
   const F = (window.Vex.Flow || window.Vex), z = Math.min(H/128, W/560), w = W/z, r = new F.Renderer(el, F.Renderer.Backends.SVG); r.resize(W, H);
   const c = r.getContext(); c.scale(z, z); const D = {4:['w',0],3:['h',1],2:['h',0],1.5:['q',1],1:['q',0],.5:['8',0]}, y = Math.max(0,(H/z-128)/2), lead = 78; let x = 8, prev = null;
-  for (let b = page*4; b < page*4+4; b++){
+  for (let b = page*4; b < Math.min(page*4+4, G.beats/G.song.meter); b++){
     const bw = (w-16-lead)/4 + (b%4 ? 0 : lead), st = new F.Stave(x, y, bw); if (b%4 === 0) st.addClef('treble').addTimeSignature(G.song.meter+'/4'); if (b === G.beats/G.song.meter-1) st.setEndBarType(F.Barline.type.END);
     st.setContext(c).draw(); x += bw;
     const list = G.raw.filter(n => n.bar === b), vs = list.map(n => { const [d,dot] = D[n.dur], v = new F.StaveNote({keys:[(n.name==='H'?'b':n.name.toLowerCase())+'/'+n.oct], duration:d, dots:dot, auto_stem:true}); if (dot) F.Dot.buildAndAttach([v]);
