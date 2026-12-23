@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id);
 const COL = {C:'#ff6b5e',D:'#ff9f40',E:'#ffd23f',F:'#74d66b',G:'#4fd0e0',A:'#8fa8ff',H:'#f093d8'};
-const store = {get(){ try { return JSON.parse(localStorage.klawiszki||'{}') } catch { return {} } }, set(){ try { localStorage.klawiszki = JSON.stringify(S) } catch {} }};
+const store = {get(){ try { return JSON.parse(localStorage.pianola||'{}') } catch { return {} } }, set(){ try { localStorage.pianola = JSON.stringify(S) } catch {} }};
 const S = Object.assign({voice:true, view:'both', input:null, offset:null, stars:{}}, store.get());
 const started = Date.now(); let restShown = false;
 

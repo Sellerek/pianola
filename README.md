@@ -1,4 +1,4 @@
-# Klawiszki
+# Pianola
 
 Nauka gry na prawdziwym keyboardzie dla dzieci. Aplikacja słucha przez mikrofon i czeka na właściwy klawisz.
 Statyczna strona bez backendu; dźwięk z mikrofonu jest analizowany tylko w przeglądarce.
