@@ -1,5 +1,5 @@
 // Najpierw sieć (świeża wersja), bez internetu pamięć podręczna.
-const C = 'pianola-1', F = ['./','style.css','songs.js','detector.js','art.js','app.js','manifest.webmanifest','icon-180.png','icon-512.png','vendor/vexflow-bravura.js',...['latin','latin-ext'].flatMap(s => [500,700].map(w => `vendor/baloo-2-${s}-${w}-normal.woff2`))];
+const C = 'pianola-2', F = ['./','style.css','songs.js','detector.js','art.js','app.js','manifest.webmanifest','icon-180.png','icon-512.png','vendor/vexflow-bravura.js',...['latin','latin-ext'].flatMap(s => [500,700].map(w => `vendor/baloo-2-${s}-${w}-normal.woff2`))];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;

@@ -96,7 +96,7 @@ function demo(){
   audio(); syn?.cancel(); talkUntil = 0; hush(); G.mode = 'listen'; $('b-listen').textContent = 'Stop'; hint();
   const spb = 60/G.song.bpm; G.t0 = ac.currentTime + .7; G.pos = -.7/spb;
   G.notes.forEach(n => tone(n.midi, G.t0+n.beat*spb, n.dur*spb*.93, .3));
-  G.chords.forEach((c,b) => { for (let k=0;k<G.song.meter;k++) (k ? [4,7] : [0]).forEach(d => tone(ROOT[c]+d, G.t0+(b*G.song.meter+k)*spb, spb*.8, k?.045:.09)); });
+  G.chords.forEach((c,b) => { const q = c.split('-'); for (let k=0;k<G.song.meter;k++) (k % (G.song.meter/q.length) ? [4,7] : [0]).forEach(d => tone(ROOT[q[Math.floor(k*q.length/G.song.meter)]]+d, G.t0+(b*G.song.meter+k)*spb, spb*.8, k?.045:.09)); });
 }
 function finish(){
   if ($('play').hidden || G.i < G.notes.length) return;
@@ -154,7 +154,8 @@ function calibrate(then){
 function home(){
   hush(); syn?.cancel(); talkUntil = 0; calib = null; G.mode = 'learn'; micOff(); audioIdle(); $('play').hidden = true; $('home').hidden = false;
   $('n-stick').textContent = Object.keys(S.stars).length;
-  $('songs').innerHTML = SONGS.map((s,i) => { const n = s.phrases.length+1, d = Object.keys(S.stars).filter(k => k.startsWith(s.id+':')).length; return `<button class="song" data-s="${i}">${pet(petOf(s,n-1))}<div><strong>${s.title}</strong><span>${s.level} · ${d} z ${n}</span></div></button>`; }).join('');
+  const lv = ['Łatwa','Średnia','Trudna'], order = SONGS.map((_,i) => i).sort((a,b) => lv.indexOf(SONGS[a].level)-lv.indexOf(SONGS[b].level) || a-b);
+  $('songs').innerHTML = order.map(i => { const s = SONGS[i], n = s.phrases.length+1, d = Object.keys(S.stars).filter(k => k.startsWith(s.id+':')).length; return `<button class="song" data-s="${i}">${pet(petOf(s,n-1))}<div><strong>${s.title}</strong><span>${s.level} · ${d} z ${n}</span></div></button>`; }).join('');
 }
 const audioIdle = () => { if (navigator.audioSession) try { navigator.audioSession.type = 'playback' } catch {} };
 function start(song){

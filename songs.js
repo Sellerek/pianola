@@ -1,6 +1,7 @@
 // Piosenki. Nuta: "wysokość długość palec", długość w ćwierćnutach; H = polskie H.
 // "^" przed nutą = tu przesuwamy rękę, "~" = łuk (przedłużenie poprzedniej nuty).
-// Każda fraza to 4 takty rozdzielone "|"; chords = akord na każdy takt.
+// Każda fraza to 4 takty rozdzielone "|"; chords = akord na każdy takt ("C-G" = po pół taktu).
+// Nowe piosenki dopisuj NA KOŃCU: od kolejności zależy, który zwierzak należy do której frazy.
 const SONGS = [
  {id:'jingle', title:'Jingle Bells', category:'Święta', level:'Łatwa', meter:4, bpm:96, low:60, high:72, phrases:[
   {chords:'C C C C', notes:'E4 1 3, E4 1 3, E4 2 3 | E4 1 3, E4 1 3, E4 2 3 | E4 1 3, G4 1 5, C4 1.5 1, D4 .5 2 | E4 4 3'},
@@ -14,6 +15,40 @@ const SONGS = [
   {chords:'F F C C', notes:'A4 2 3, A4 1 3 | C5 1.5 5, H4 .5 4, A4 1 3 | G4 1.5 2, A4 .5 3, G4 1 2 | E4 3 1'},
   {chords:'G G C C', notes:'^D5 2 3, D5 1 3 | F5 1.5 5, D5 .5 3, H4 1 1 | C5 3 2 | E5 3 4'},
   {chords:'C G C C', notes:'^C5 1 5, G4 1 3, E4 1 1 | ^G4 1.5 5, F4 .5 4, D4 1 2 | C4 3 1 | ~C4 3 1'}]},
+ {id:'baranek', title:'Mary i baranek', category:'Dziecięce', level:'Łatwa', meter:4, bpm:100, low:60, high:72, phrases:[
+  {chords:'C C G C', notes:'E4 1.5 3, D4 .5 2, C4 1 1, D4 1 2 | E4 1 3, E4 1 3, E4 2 3 | D4 1 2, D4 1 2, D4 2 2 | E4 1 3, G4 1 5, G4 2 5'},
+  {chords:'C C G C', notes:'E4 1.5 3, D4 .5 2, C4 1 1, D4 1 2 | E4 1 3, E4 1 3, E4 1 3, E4 1 3 | D4 1 2, D4 1 2, E4 1 3, D4 1 2 | C4 4 1'}]},
+ {id:'janie', title:'Panie Janie', category:'Dziecięce', level:'Łatwa', meter:4, bpm:100, low:55, high:72, phrases:[
+  {chords:'C C C C', notes:'C4 1 1, D4 1 2, E4 1 3, C4 1 1 | C4 1 1, D4 1 2, E4 1 3, C4 1 1 | E4 1 3, F4 1 4, G4 2 5 | E4 1 3, F4 1 4, G4 2 5'},
+  {chords:'C C G-C G-C', notes:'G4 .5 4, A4 .5 5, G4 .5 4, F4 .5 3, E4 1 2, C4 1 1 | G4 .5 4, A4 .5 5, G4 .5 4, F4 .5 3, E4 1 2, C4 1 1 | ^C4 1 4, G3 1 1, C4 2 4 | C4 1 4, G3 1 1, C4 2 4'}]},
+ {id:'gwiazdka', title:'Mrugaj, gwiazdko', category:'Dziecięce', level:'Łatwa', meter:4, bpm:96, low:60, high:72, phrases:[
+  {chords:'C F-C F-C G-C', notes:'C4 1 1, C4 1 1, G4 1 4, G4 1 4 | A4 1 5, A4 1 5, G4 2 4 | ^F4 1 4, F4 1 4, E4 1 3, E4 1 3 | D4 1 2, D4 1 2, C4 2 1'},
+  {chords:'C-F C-G C-F C-G', notes:'G4 1 5, G4 1 5, F4 1 4, F4 1 4 | E4 1 3, E4 1 3, D4 2 2 | G4 1 5, G4 1 5, F4 1 4, F4 1 4 | E4 1 3, E4 1 3, D4 2 2'},
+  {chords:'C F-C F-C G-C', notes:'C4 1 1, C4 1 1, G4 1 4, G4 1 4 | A4 1 5, A4 1 5, G4 2 4 | ^F4 1 4, F4 1 4, E4 1 3, E4 1 3 | D4 1 2, D4 1 2, C4 2 1'}]},
+ {id:'most', title:'Most w Londynie', category:'Dziecięce', level:'Łatwa', meter:4, bpm:104, low:60, high:72, phrases:[
+  {chords:'C C G C', notes:'G4 1.5 4, A4 .5 5, G4 1 4, F4 1 3 | E4 1 2, F4 1 3, G4 2 4 | D4 1 1, E4 1 2, F4 2 3 | E4 1 2, F4 1 3, G4 2 4'},
+  {chords:'C C G C', notes:'G4 1.5 4, A4 .5 5, G4 1 4, F4 1 3 | E4 1 2, F4 1 3, G4 2 4 | D4 2 1, G4 2 4 | E4 1 2, ^C4 3 1'}]},
+ {id:'oda', title:'Oda do radości', category:'Klasyka', level:'Średnia', meter:4, bpm:88, low:55, high:72, phrases:[
+  {chords:'C G C C-G', notes:'E4 1 3, E4 1 3, F4 1 4, G4 1 5 | G4 1 5, F4 1 4, E4 1 3, D4 1 2 | C4 1 1, C4 1 1, D4 1 2, E4 1 3 | E4 1.5 3, D4 .5 2, D4 2 2'},
+  {chords:'C G C G-C', notes:'E4 1 3, E4 1 3, F4 1 4, G4 1 5 | G4 1 5, F4 1 4, E4 1 3, D4 1 2 | C4 1 1, C4 1 1, D4 1 2, E4 1 3 | D4 1.5 2, C4 .5 1, C4 2 1'},
+  {chords:'G G-C G C-G', notes:'D4 1 2, D4 1 2, E4 1 3, C4 1 1 | D4 1 2, E4 .5 3, F4 .5 4, E4 1 3, C4 1 1 | D4 1 2, E4 .5 3, F4 .5 4, E4 1 3, D4 1 2 | C4 1 1, D4 1 2, ^G3 2 1'},
+  {chords:'C G C G-C', notes:'E4 1 3, E4 1 3, F4 1 4, G4 1 5 | G4 1 5, F4 1 4, E4 1 3, D4 1 2 | C4 1 1, C4 1 1, D4 1 2, E4 1 3 | D4 1.5 2, C4 .5 1, C4 2 1'}]},
+ {id:'donald', title:'Stary Donald farmę miał', category:'Dziecięce', level:'Średnia', meter:4, bpm:88, low:55, high:72, phrases:[
+  {chords:'C F-C C-G C', notes:'C4 1 3, C4 1 3, C4 1 3, G3 1 1 | A3 1 2, A3 1 2, G3 2 1 | E4 1 5, E4 1 5, D4 1 4, D4 1 4 | C4 3 3, G3 1 1'},
+  {chords:'C F-C C-G C', notes:'C4 1 3, C4 1 3, C4 1 3, G3 1 1 | A3 1 2, A3 1 2, G3 2 1 | E4 1 5, E4 1 5, D4 1 4, D4 1 4 | C4 3 3, G3 .5 1, G3 .5 1'},
+  {chords:'C C C C', notes:'C4 1 3, C4 1 3, C4 1 3, G3 .5 1, G3 .5 1 | C4 1 3, C4 1 3, C4 2 3 | C4 .5 3, C4 .5 3, C4 1 3, C4 .5 3, C4 .5 3, C4 1 3 | C4 .5 3, C4 .5 3, C4 .5 3, C4 .5 3, C4 1 3, C4 1 3'},
+  {chords:'C F-C C-G C', notes:'C4 1 3, C4 1 3, C4 1 3, G3 1 1 | A3 1 2, A3 1 2, G3 2 1 | E4 1 5, E4 1 5, D4 1 4, D4 1 4 | C4 4 3'}]},
+ {id:'augustyn', title:'Kochany Augustyn', category:'Ludowe', level:'Średnia', meter:3, bpm:112, low:55, high:72, phrases:[
+  {chords:'C C G C', notes:'G4 1.5 4, A4 .5 5, G4 .5 4, F4 .5 3 | E4 1 2, C4 1 1, C4 1 1 | ^D4 1 5, G3 1 1, G3 1 1 | ^E4 1 3, C4 1 1, C4 1 1'},
+  {chords:'C C G C', notes:'G4 1.5 4, A4 .5 5, G4 .5 4, F4 .5 3 | E4 1 2, C4 1 1, C4 1 1 | ^D4 1 5, G3 1 1, G3 1 1 | ^C4 3 1'},
+  {chords:'G C G C', notes:'D4 1 5, G3 1 1, G3 1 1 | ^E4 1 3, C4 1 1, C4 1 1 | ^D4 1 5, G3 1 1, G3 1 1 | ^E4 1 3, C4 1 1, C4 1 1'},
+  {chords:'C C G C', notes:'G4 1.5 4, A4 .5 5, G4 .5 4, F4 .5 3 | E4 1 2, C4 1 1, C4 1 1 | ^D4 1 5, G3 1 1, G3 1 1 | ^C4 3 1'}]},
+ {id:'radosc', title:'Radość światu', category:'Święta', level:'Trudna', meter:4, bpm:112, low:60, high:72, phrases:[
+  {chords:'C G C-G C', notes:'C5 2 5, H4 1.5 4, A4 .5 3 | G4 3 2, F4 1 1 | ^E4 2 3, D4 2 2 | C4 3 1, ^G4 1 2'},
+  {chords:'F G C C', notes:'A4 3 3, A4 1 3 | H4 3 4, H4 1 4 | C5 3 5, C5 1 5 | C5 1 5, H4 1 4, A4 1 3, G4 1 2'},
+  {chords:'C C C C', notes:'G4 1.5 3, F4 .5 2, E4 1 1, C5 1 5 | C5 1 5, H4 1 4, A4 1 3, G4 1 2 | ^G4 1.5 3, F4 .5 2, E4 1 1, E4 1 1 | E4 1 1, E4 1 1, E4 1 1, E4 .5 1, F4 .5 2'},
+  {chords:'C G G C-F', notes:'G4 3 3, F4 .5 2, E4 .5 1 | ^D4 1 2, D4 1 2, D4 1 2, D4 .5 2, E4 .5 3 | F4 3 4, E4 .5 3, D4 .5 2 | C4 1 1, ^C5 2 5, A4 1 3'},
+  {chords:'C C-G C C', notes:'G4 1.5 2, F4 .5 1, ^E4 1 3, F4 1 4 | E4 2 3, D4 2 2 | C4 4 1 | ~C4 4 1'}]},
 ];
 const PC = {C:0,D:2,E:4,F:5,G:7,A:9,H:11};
 function parsePhrase(p){
